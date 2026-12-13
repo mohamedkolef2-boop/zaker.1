@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذاكر | Zaker - ذاكر واحل في مكان واحد</title>
+<meta name="description" content="ذاكر - شرح سهل من احسن المدرسين لكل السنين">
+<link rel="icon" href="https://img.icons8.com/fluency/48/books.png">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{margin:0;color:#fff;background:linear-gradient(rgba(15,23,42,0.88),rgba(15,23,42,0.92)),url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600') center/cover fixed no-repeat;min-height:100vh}
+.header{background:rgba(255,255,255,0.08);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,0.15);padding:35px 20px;text-align:center;border-radius:0 0 35px 35px;box-shadow:0 10px 40px rgba(0,0,0,0.4)}
+.logo{font-size:48px;font-weight:900;background:linear-gradient(90deg,#FFD700,#fff,#667eea,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:0;padding:16px 25px;border-radius:16px;font-size:18px;width:92%;margin:10px auto;display:block;cursor:pointer;box-shadow:0 8px 25px rgba(102,126,234,0.5);font-weight:bold}
+.btnGold{background:linear-gradient(135deg,#FFD700,#FFAA00);color:#5a3d00}
+.card{background:rgba(255,255,255,0.96);color:#111;margin:10px;padding:16px;border-radius:18px;cursor:pointer;font-size:18px;box-shadow:0 8px 25px rgba(0,0,0,0.25)}
+.allCard{background:linear-gradient(135deg,#FFD700,#FFAA00);color:#5a3d00;margin:10px;padding:18px;border-radius:18px;cursor:pointer;font-size:20px;font-weight:bold;text-align:center;box-shadow:0 8px 25px rgba(255,170,0,0.5)}
+.hidden{display:none}
+.box{background:rgba(255,255,255,0.95);color:#111;margin:12px;padding:18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.stage{display:flex;gap:12px;margin:12px}
+.stage div{flex:1;background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);padding:45px 10px;border-radius:26px;text-align:center;cursor:pointer;border:2px solid rgba(255,255,255,0.3);box-shadow:0 10px 30px rgba(0,0,0,0.4);font-size:45px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.stage div b{font-size:26px;margin:8px 0}
+.stage div small{font-size:15px;opacity:0.9}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:14px;font-size:16px;background:#fff}
+.star{font-size:45px;cursor:pointer;color:#ccc}.star.active{color:#ff9800}
+iframe{width:100%;height:230px;border-radius:16px;border:0}
+h3,h4{text-align:center}
+.teacher{background:#e8f5e9;padding:9px;border-radius:12px;text-align:center;font-weight:bold;color:#2e7d32;margin:5px 0}
+.heroImg{width:92%;margin:15px auto;border-radius:24px;display:block;box-shadow:0 15px 40px rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.2)}
+.commentItem{background:#f1f5f9;padding:12px;border-radius:14px;margin:8px 0;text-align:right}
+.commentItem b{color:#667eea}
+.likeBtn{background:#fff;border:1px solid #ddd;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14px;margin-top:6px;font-weight:bold}
+.likeBtn:active{transform:scale(0.95);background:#ffe4e6}
+.footer{text-align:center;padding:20px;opacity:0.7;font-size:13px}
+#thanksBox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:9999}
+.thanksCard{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:35px 25px;border-radius:25px;text-align:center;width:85%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.3)}
+.thanksCard h2{font-size:36px;margin:10px 0}
+.movingBox{background:rgba(255,255,255,0.95);color:#111;margin:12px;padding:18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.3);overflow:hidden}
+.movingWrap{display:flex;gap:12px;width:max-content;direction:ltr;animation:scrollComments 20s linear infinite}
+.movingWrap:hover{animation-play-state:paused}
+@keyframes scrollComments{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.moveCard{background:#f1f5f9;border-radius:16px;padding:14px;min-width:240px;max-width:240px;text-align:right;direction:rtl;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.moveCard b{color:#667eea}
+</style>
+</head>
+<body>
+<div id="thanksBox" onclick="hideThanks()"><div class="thanksCard"><div style="font-size:60px">❤️</div><h2 id="thanksTitle">شكرا!</h2><p id="thanksText">شكرا انك قيّمتنا</p><button class="btn btnGold" onclick="hideThanks()">تمام 👌</button></div></div>
+
+<div class="header">
+<div class="logo">📚 ذاكر</div>
+<p style="font-size:19px;margin:5px 0">ذاكر واحل في مكان واحد ✨</p>
+<p style="opacity:0.9">شرح سهل من مدرسين بيحببوك في المادة</p>
+<p style="background:rgba(255,215,0,0.2);display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;border:1px solid #FFD700" id="topRating">⭐ لسه مفيش تقييم - قيّم انت الاول</p>
+</div>
+
+<div id="home">
+<img class="heroImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000">
+<div class="stage">
+<div onclick="goStage('ابتدائي')">🎒<br><b>ابتدائي</b><br><small>اولى لساتة</small></div>
+<div onclick="goStage('اعدادي')">📚<br><b>اعدادي</b><br><small>اولى لتالتة</small></div>
+<div onclick="goStage('ثانوي')">🎓<br><b>ثانوي</b><br><small>اولى لتالتة</small></div>
+</div>
+<button class="btn" onclick="show('years')">اختار المادة والسنة</button>
+
+<div style="text-align:center;background:rgba(255,255,255,0.95);color:#111;margin:12px;padding:18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.3)">
+  <h3>💬 كلم واتساب بتاعي على طول</h3>
+  <p style="color:#666">امسح الـ QR بالكاميرا وهيفتح واتساب</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://wa.me/201010852209?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AF%D8%B1%D8%B3" style="border-radius:14px;border:3px solid #25D366;background:#fff;padding:8px">
+  <a href="https://wa.me/201010852209" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px">💬 كلم واتساب 01010852209</a>
+</div>
+
+<div class="box" style="text-align:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff">
+  <h3>📲 ادع 5 من صحابك</h3>
+  <p>ابعت اللينك ده لصحابك على واتساب</p>
+  <button class="btn btnGold" onclick="inviteFriends()">💬 ابعت لصحابي على واتساب</button>
+  <p id="inviteMsg" style="font-weight:bold"></p>
+  <button class="btn" onclick="copySiteLink()">🔗 انسخ لينك الموقع</button>
+  <p id="copyMsg" style="color:#FFD700;font-weight:bold"></p>
+</div>
+
+<div class="box" style="text-align:center;background:linear-gradient(135deg,#FFD700,#FFAA00);color:#5a3d00">
+  <h3>⏰ فاضل على ليلة الامتحان</h3>
+  <div style="display:flex;gap:8px;justify-content:center;margin:10px 0" dir="ltr">
+    <div style="background:#fff;color:#5a3d00;padding:12px;border-radius:14px;min-width:70px"><b id="cdDays" style="font-size:24px">0</b><br><small>يوم</small></div>
+    <div style="background:#fff;color:#5a3d00;padding:12px;border-radius:14px;min-width:70px"><b id="cdHours" style="font-size:24px">0</b><br><small>ساعة</small></div>
+    <div style="background:#fff;color:#5a3d00;padding:12px;border-radius:14px;min-width:70px"><b id="cdMins" style="font-size:24px">0</b><br><small>دقيقة</small></div>
+    <div style="background:#5a3d00;color:#FFD700;padding:12px;border-radius:14px;min-width:70px"><b id="cdSecs" style="font-size:24px">0</b><br><small>ثانية</small></div>
+  </div>
+  <input type="date" id="examDate" onchange="saveExamDate()">
+  <p style="font-size:12px">👆 غير تاريخ الامتحان من هنا والعداد هيتغير لوحده</p>
+</div>
+
+<div class="box" style="text-align:center">
+  <h3>🔥 تحدي كل يوم - سؤال اليوم</h3>
+  <p id="dailyQ" style="font-size:18px;font-weight:bold"></p>
+  <div id="dailyOpts"></div>
+  <p id="dailyResult" style="font-weight:bold;margin-top:10px"></p>
+  <p style="color:#666">نقطك: <b id="myPoints">0</b> | سلسلتك: <b id="myStreak">0</b> يوم 🔥</p>
+</div>
+
+<div class="box">
+  <h3>👑 لوحة الشرف - اكتر طلبة بيذاكروا</h3>
+  <div id="leaderboard">
+    <div class="commentItem"><b>🥇 1- محمد مسعد</b> - 850 نقطة - تالتة ثانوي<br><small>سلسلة 12 يوم ورا بعض 🔥</small></div>
+    <div class="commentItem"><b>🥈 2- أحمد سامي</b> - 720 نقطة - تانية اعدادي</div>
+    <div class="commentItem"><b>🥉 3- مريم خالد</b> - 690 نقطة - تالتة اعدادي</div>
+    <div class="commentItem"><b>4- يوسف عمرو</b> - 610 نقطة - اولى ثانوي</div>
+    <div class="commentItem"><b>5- سارة محمود</b> - 580 نقطة - ساتة ابتدائي</div>
+  </div>
+  <p style="text-align:center;color:#888;font-size:13px">عايز اسمك يظهر هنا؟ ذاكر كل يوم وحل الاسئلة 👇</p>
+</div>
+
+<div class="box">
+<h3>⭐ قيّم ذاكر</h3>
+<p style="text-align:center;color:#666" id="avgText">لسه مفيش حد قيّم، كن اول واحد يقيّم</p>
+<p style="text-align:center;font-size:26px"><span id="avgStars">☆☆☆☆☆</span> <b id="avgNum">0.0</b></p>
+<p style="text-align:center;color:#888;font-size:13px" id="ratingCount">0 طالب قيّم لحد دلوقتي</p>
+<button class="btn" onclick="document.getElementById('homeStars').style.display='block';document.getElementById('homeStars').scrollIntoView({behavior:'smooth'})">⭐ قيّم ذاكر دلوقتي</button>
+<div id="homeStars" style="text-align:center;display:none"></div>
+<p id="homeRateMsg" style="text-align:center;font-weight:bold;color:green"></p>
+</div>
+
+<div class="box"><h3>👨‍🏫 مدرسينا</h3><p>عربي ثانوي: رضا الفاروق<br>فيزياء: محمود ماجد<br>كيمياء: محمد عبد الجواد<br>رياضة: لطفي زهران / البقري<br>انجليزي: عمرو رجب / حماده حشيش<br>علوم اعدادي: أحمد الوكيل<br>دراسات اعدادي: عطا زكي شحتو</p></div>
+
+<div class="movingBox">
+<h3>💬 كومنتات الطلبة بتتحرك لوحدها 👇</h3>
+<div style="overflow:hidden"><div class="movingWrap" id="movingComments"><p style="text-align:center;color:#888;width:100%">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p></div></div>
+<input id="hcName" placeholder="اسمك">
+<textarea id="hcText" placeholder="اكتب كومنتك هنا..."></textarea>
+<button class="btn" onclick="addHomeComment()">انشر الكومنت 💬</button>
+</div>
+
+<div class="footer">ذاكر © 2026 - كل الحقوق محفوظة لطلاب مصر</div>
+</div>
+
+<div id="years" class="hidden"><h3>اختار السنة</h3><div id="yearList"></div><button class="btn" onclick="show('home')">رجوع</button></div>
+<div id="tracks" class="hidden"><h3>اختار الشعبة</h3>
+<div class="card" onclick="pickTrack('علمي رياضة')">🧮 علمي رياضة<br><small>رياضة = لطفي زهران</small></div>
+<div class="card" onclick="pickTrack('علمي علوم')">🧬 علمي علوم<br><small>احياء = دكتور احمد الجوهري</small></div>
+<div class="card" onclick="pickTrack('ادبي')">📚 ادبي<br><small>فلسفة وعلم نفس = د.احمد صلاح | تاريخ وجغرافيا = احمد رفعت</small></div>
+<button class="btn" onclick="show('years')">رجوع</button></div>
+<div id="subjects" class="hidden"><h3 id="yearTitle"></h3><div id="subjectList"></div><button class="btn" onclick="backFromSubjects()">رجوع</button></div>
+<div id="lessons" class="hidden"><h3 id="subjectTitle"></h3><div id="lessonList"></div><button class="btn" onclick="show('subjects')">رجوع</button></div>
+<div id="lessonPage" class="hidden">
+<div class="box"><h3 id="lessonName"></h3><div id="teacherName" class="teacher"></div><h4>📖 الشرح</h4><p id="expText"></p></div>
+<div class="box"><h4>🎥 فيديو شرح - مدرس سهل وبيفهم اي حد</h4><iframe id="videoFrame" allowfullscreen></iframe><p id="videoTitle" style="text-align:center;font-weight:bold"></p></div>
+<div class="box"><h4>❓ الاسئلة</h4><p>1) سؤال 1 هنا<br>2) سؤال 2 هنا<br>3) سؤال 3 هنا</p><button class="btn" onclick="alert('الشيت مجاناً هنا 👇 حمل من الكومنتات تحت')">📄 شيت الشرح والاسئلة - مجاناً</button></div>
+<div class="box"><h4>⭐ قيّم الدرس ده</h4><button class="btn" onclick="document.getElementById('stars').style.display='block'">⭐ قيّم الدرس</button><div id="stars" style="text-align:center;display:none"></div><p id="rateMsg" style="text-align:center"></p><p style="text-align:center;color:#888;font-size:13px" id="lessonAvg">لسه مفيش تقييم للدرس ده</p></div>
+<div class="box"><h4>💬 كومنتات الدرس ده</h4><div id="comments"><p style="text-align:center;color:#888">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p></div><input id="cName" placeholder="اسمك"><textarea id="cText" placeholder="اكتب كومنتك هنا..."></textarea><button class="btn" onclick="addComment()">انشر الكومنت 💬</button></div>
+<button class="btn" onclick="show('lessons')">رجوع للدروس</button></div>
+
+<script>
+let years=["اولى ابتدائي","تانية ابتدائي","تالتة ابتدائي","رابعة ابتدائي","خامسة ابتدائي","ساتة ابتدائي","اولى اعدادي","تانية اعدادي","تالتة اعدادي","اولى ثانوي","تانية ثانوي","تالتة ثانوي"];
+let subjectsNormal=["عربي","انجليزي","رياضة","علوم","دراسات"];
+let subjectsByTrack={"علمي رياضة":["عربي","انجليزي","رياضة","فيزياء","كيمياء"],"علمي علوم":["عربي","انجليزي","رياضة","فيزياء","كيمياء","احياء","جيولوجيا"],"ادبي":["عربي","انجليزي","فلسفة","علم نفس","تاريخ","جغرافيا"]};
+let physicsVideos=[{id:"408Q1oT7fyc",title:"المحاضرة الاولى - فيزياء تالتة ثانوي",teacher:"👨‍🏫 بشمهندس محمود ماجد - شرحه سهل"},{id:"2qyfiYajHCs",title:"المحاضرة التالتة - فيزياء",teacher:"👨‍🏫 بشمهندس محمود ماجد - شرحه سهل"}];
+let arabicSecVideos=[{id:"vcENgInooHU",title:"أساسيات النحو كاملة",teacher:"👨‍🏫 مستر رضا الفاروق - شرحه سهل"},{id:"QaVFmNk1xDc",title:"النصوص المتحررة",teacher:"👨‍🏫 مستر رضا الفاروق - شرحه سهل"}];
+let chemVideos=[{id:"b51xf-CwdXo",title:"المشابهة الجزيئية - العضوية",teacher:"👨‍🏫 مستر محمد عبد الجواد - شرحه سهل"},{id:"JDLDeI2nEKw",title:"إضافة الهالوجينات",teacher:"👨‍🏫 مستر محمد عبد الجواد - شرحه سهل"}];
+let mathSecVideos=[{id:"jsoivv7Mdr8",title:"القطعة المستقيمة الموجهة",teacher:"👨‍🏫 مستر لطفي زهران - شرحه سهل"},{id:"0RjwQorArRY",title:"الكميات القياسية والمتجهة",teacher:"👨‍🏫 مستر لطفي زهران - شرحه سهل"}];
+let englishSecVideos=[{id:"2IFCB7CWsZM",title:"شرح Unit 1 انجليزي اولى ثانوي",teacher:"👨‍🏫 مستر عمرو رجب - شرحه سهل"},{id:"LWkCzu1kw-w",title:"مراجعة انجليزي تانية ثانوي",teacher:"👨‍🏫 مستر عمرو رجب - شرحه سهل"}];
+let bioVideos=[{id:"Efd41sALY-8",title:"التغذية في النبات",teacher:"👨‍🏫 دكتور احمد الجوهري - شرحه سهل"},{id:"cngBEtD1IyY",title:"الهرمونات - الجوهري",teacher:"👨‍🏫 دكتور احمد الجوهري - شرحه سهل"}];
+let philoVideos=[{id:"2IFCB7CWsZM",title:"مدارس علم النفس",teacher:"👨‍🏫 د.احمد صلاح - شرحه سهل"},{id:"LWkCzu1kw-w",title:"نظرية التعلم الشرطي",teacher:"👨‍🏫 د.احمد صلاح - شرحه سهل"}];
+let histVideos=[{id:"vcENgInooHU",title:"الدولة تعريفها وأنواعها - جغرافيا",teacher:"👨‍🏫 مستر احمد رفعت - شرحه سهل"},{id:"QaVFmNk1xDc",title:"الحملة الفرنسية - تاريخ",teacher:"👨‍🏫 مستر احمد رفعت - شرحه سهل"}];
+let mathPrepVideos=[{id:"YDCkXHSk-xo",title:"نظرية فيثاغورث وعكسها - تانية اعدادي",teacher:"👨‍🏫 مستر محمد البقري - شرحه سهل"},{id:"jsoivv7Mdr8",title:"تحليل ثلاثية الحدود - البقري",teacher:"👨‍🏫 مستر محمد البقري - شرحه سهل"}];
+let englishPrepVideos=[{id:"2IFCB7CWsZM",title:"شرح المضارع البسيط والمستمر",teacher:"👨‍🏫 مستر حماده حشيش - شرحه سهل"},{id:"LWkCzu1kw-w",title:"شرح الوحدة الاولى والتانية",teacher:"👨‍🏫 مستر حماده حشيش - شرحه سهل"}];
+let sciencePrepVideos=[{id:"btUs-uZJ1GY",title:"الانقراض - علوم تانية اعدادي | مستر أحمد الوكيل",teacher:"👨‍🏫 مستر أحمد الوكيل - النجم الساطع في العلوم - شرح عربي سهل"},{id:"KM2ccO_b4CE",title:"السجل الحفري - علوم تالتة اعدادي | مستر أحمد الوكيل",teacher:"👨‍🏫 مستر أحمد الوكيل - النجم الساطع في العلوم - شرح عربي سهل"}];
+let studiesPrepVideos=[{id:"-KaAIE2HNDs",title:"نماذج للحضارات القديمة",teacher:"👨‍🏫 مستر عطا زكي شحتو - شرحه سهل"},{id:"-KaAIE2HNDs",title:"مصر في عصر خلفاء محمد علي",teacher:"👨‍🏫 مستر عطا زكي شحتو - شرحه سهل"}];
+let videosByYear={
+"اولى ابتدائي":[{id:"rRdZb2xAkss",title:"النمل والفرس - شرح سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"},{id:"zUJc-FyxxG8",title:"حرف الالف - شرح سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"}],
+"تانية ابتدائي":[{id:"fv4AUwqQ2Rs",title:"حرف الالف - شرح سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"},{id:"mQs-JecuzDs",title:"حرف العين - شرح سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"}],
+"تالتة ابتدائي":[{id:"qjCTpMCs4To",title:"حروف الجر - شرح سهل",teacher:"👨‍🏫 مستر محمد عطية - شرحه سهل"},{id:"5fSgHSkA9so",title:"حرف اللام - شرح سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"}],
+"رابعة ابتدائي":[{id:"zUJc-FyxxG8",title:"شرح عربي رابعة - سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"},{id:"fv4AUwqQ2Rs",title:"شرح نحو رابعة - سهل",teacher:"👨‍🏫 مستر محمد عطية - شرحه سهل"}],
+"خامسة ابتدائي":[{id:"mQs-JecuzDs",title:"شرح عربي خامسة - سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"},{id:"qjCTpMCs4To",title:"شرح قراءة خامسة - سهل",teacher:"👨‍🏫 مستر محمد عطية - شرحه سهل"}],
+"ساتة ابتدائي":[{id:"5fSgHSkA9so",title:"شرح عربي ساتة - سهل",teacher:"👩‍🏫 مس إسراء محمد - شرحها سهل"},{id:"rRdZb2xAkss",title:"شرح نحو ساتة - سهل",teacher:"👨‍🏫 مستر محمد عطية - شرحه سهل"}],
+"اولى اعدادي":[{id:"yhzAWdD8WYI",title:"الصحيح والمعتل - من الصفر",teacher:"👨‍🏫 مستر عبدالله جمعة - شرحه سهل"},{id:"eLfM-RFEIHA",title:"أسرار التمثيل - النحو",teacher:"👨‍🏫 مستر مصطفى سبويه - شرحه سهل"}],
+"تانية اعدادي":[{id:"yhzAWdD8WYI",title:"الصحيح والمعتل - سهل",teacher:"👨‍🏫 مستر عبدالله جمعة - شرحه سهل"},{id:"eLfM-RFEIHA",title:"النحو - شرح سهل",teacher:"👨‍🏫 مستر مصطفى سبويه - شرحه سهل"}],
+"تالتة اعدادي":[{id:"btUs-uZJ1GY",title:"النحو - شرح سهل",teacher:"👨‍🏫 مستر مصطفى سبويه - شرحه سهل"},{id:"KM2ccO_b4CE",title:"قواعد النحو - سهل",teacher:"👨‍🏫 مستر عبدالله جمعة - شرحه سهل"}]
+};
+let currentYear="",currentTrack="";
+function showThanks(title,text){document.getElementById('thanksTitle').textContent=title||'شكرا!';document.getElementById('thanksText').textContent=text||'شكرا ليك';document.getElementById('thanksBox').style.display='flex';setTimeout(hideThanks,3500);}
+function hideThanks(){document.getElementById('thanksBox').style.display='none';}
+function getVideos(year,subject,track){
+let isSec=(year=="اولى ثانوي"||year=="تانية ثانوي"||year=="تالتة ثانوي");
+let isPrep=(year=="اولى اعدادي"||year=="تانية اعدادي"||year=="تالتة اعدادي");
+if(subject=="جميع المواد"){let all=[];let subs=isSec?(subjectsByTrack[track]||[]):subjectsNormal;subs.forEach(s=>{all=all.concat(getVideos(year,s,track))});return all;}
+if(isPrep){if(subject=="رياضة")return mathPrepVideos;if(subject=="انجليزي")return englishPrepVideos;if(subject=="علوم")return sciencePrepVideos;if(subject=="دراسات")return studiesPrepVideos;return videosByYear[year]||videosByYear["اولى اعدادي"];}
+if(!isSec)return videosByYear[year]||videosByYear["اولى ابتدائي"];
+if(subject=="فيزياء")return physicsVideos;if(subject=="كيمياء")return chemVideos;if(subject=="عربي")return arabicSecVideos;if(subject=="رياضة")return mathSecVideos;if(subject=="انجليزي")return englishSecVideos;if(subject=="احياء"||subject=="جيولوجيا")return bioVideos;if(subject=="فلسفة"||subject=="علم نفس")return philoVideos;if(subject=="تاريخ"||subject=="جغرافيا")return histVideos;return arabicSecVideos;
+}
+function show(id){document.querySelectorAll('#home,#years,#tracks,#subjects,#lessons,#lessonPage').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function backFromSubjects(){if(currentYear.includes("ثانوي"))show('tracks');else show('years');}
+function goStage(stage){show('years');document.querySelectorAll('#yearList .card').forEach(c=>{c.style.display=c.textContent.includes(stage)?'block':'none'});}
+function openSubject(y,s,track){
+document.getElementById('subjectTitle').textContent=y+(track?" - "+track:"")+" - "+s;
+let ll=document.getElementById('lessonList');ll.innerHTML='';
+getVideos(y,s,track).forEach(v=>{
+let vd=document.createElement('div');vd.className='card';vd.innerHTML=v.title+"<br><small style='color:green'>"+v.teacher+"</small>";
+vd.onclick=()=>{document.getElementById('lessonName').textContent=v.title;document.getElementById('teacherName').textContent=v.teacher;document.getElementById('expText').textContent='شرح '+v.title+' - '+v.teacher;document.getElementById('videoFrame').src="https://www.youtube.com/embed/"+v.id;document.getElementById('videoTitle').textContent=v.title+" - "+v.teacher;show('lessonPage');loadLessonComments();};
+ll.appendChild(vd);
+});show('lessons')
+}
+function addAllSubjectsCard(list,y,track){let c=document.createElement('div');c.className='allCard';c.textContent='📚 جميع المواد - مجاناً';c.onclick=()=>openSubject(y,"جميع المواد",track);list.appendChild(c);}
+function pickTrack(track){
+currentTrack=track;document.getElementById('yearTitle').textContent=currentYear+" - "+track;
+let list=document.getElementById('subjectList');list.innerHTML='';
+(subjectsByTrack[track]||[]).forEach(s=>{let c=document.createElement('div');c.className='card';c.textContent=s;c.onclick=()=>openSubject(currentYear,s,track);list.appendChild(c);});
+addAllSubjectsCard(list,currentYear,track);show('subjects')
+}
+years.forEach(y=>{
+let d=document.createElement('div');d.className='card';d.textContent=y;
+d.onclick=()=>{
+currentYear=y;document.querySelectorAll('#yearList .card').forEach(c=>c.style.display='block');
+if(y=="اولى ثانوي"||y=="تانية ثانوي"||y=="تالتة ثانوي"){show('tracks');return;}
+document.getElementById('yearTitle').textContent=y;
+let list=document.getElementById('subjectList');list.innerHTML='';
+subjectsNormal.forEach(s=>{let c=document.createElement('div');c.className='card';c.textContent=s;c.onclick=()=>openSubject(y,s,"");list.appendChild(c);});
+addAllSubjectsCard(list,y,"");show('subjects')
+};
+document.getElementById('yearList').appendChild(d);
+});
+async function loadRating(){
+try{
+let r=await fetch('/api/rating');let d=await r.json();
+let avg=d.avg||0,count=d.count||0;let full=Math.round(avg);
+document.getElementById('avgStars').textContent='★'.repeat(full)+'☆'.repeat(5-full);
+document.getElementById('avgNum').textContent=avg?avg.toFixed(1):'0.0';
+document.getElementById('ratingCount').textContent=count+' طالب قيّم لحد دلوقتي';
+document.getElementById('avgText').textContent=count?'تقييم الطلبة الحقيقي لـ ذاكر':'لسه مفيش حد قيّم، كن اول واحد يقيّم';
+document.getElementById('topRating').textContent=count?`⭐ ${avg.toFixed(1)} من ${count} طالب`:'⭐ لسه مفيش تقييم - قيّم انت الاول';
+let la=document.getElementById('lessonAvg');if(la)la.textContent=count?`متوسط تقييم الطلبة: ${avg.toFixed(1)} من ${count} طالب`:'لسه مفيش تقييم للدرس ده';
+}catch(e){}
+}
+async function saveRatingServer(stars){try{await fetch('/api/rating',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stars})});}catch(e){}loadRating();}
+function makeStars(containerId,msgId){
+let div=document.getElementById(containerId);if(!div)return;div.innerHTML='';
+for(let i=1;i<=5;i++){
+let s=document.createElement('span');s.className='star';s.textContent='★';
+s.onclick=()=>{
+saveRatingServer(i);
+div.querySelectorAll('.star').forEach((e,idx)=>e.classList.toggle('active',idx<i));
+let msg=document.getElementById(msgId);if(msg)msg.textContent='شكرا! قيّمت ذاكر '+i+' نجوم ⭐';
+showThanks('شكرا! ❤️','قيّمتنا '+i+' نجوم، شكرا ليك جدا، تقييمك ظهر على طول');
+};
+div.appendChild(s);
+}
+}
+async function loadComments(place,boxId){
+  if(place=='home'){
+    let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+    if(saved.length){
+      let moveBox=document.getElementById('movingComments');
+      let html=saved.map((c,idx)=>`<div class="moveCard"><b>${c.name}:</b><br>${c.text}<br><small style="color:#888">${c.date||''}</small><br><button class="likeBtn" onclick="likeThis(this)">❤️ ${c.likes||0}</button></div>`).join('');
+      if(moveBox) moveBox.innerHTML=html+html;
+    }
+  }
+try{
+let r=await fetch('/api/comments?place='+encodeURIComponent(place));
+let data=await r.json();
+if(place=='home'){
+let moveBox=document.getElementById('movingComments');
+if(!data.length){ 
+  let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+  if(!saved.length && moveBox) moveBox.innerHTML='<p style="text-align:center;color:#888;width:100%">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p>';
+  return;
+}
+localStorage.setItem('zakerHomeComments',JSON.stringify(data));
+let html=data.map((c,idx)=>`<div class="moveCard"><b>${c.name}:</b><br>${c.text}<br><small style="color:#888">${c.date||''}</small><br><button class="likeBtn" onclick="likeComment('home',${idx},this)">❤️ ${c.likes||0}</button></div>`).join('');
+if(moveBox)moveBox.innerHTML=html+html;
+return;
+}
+let box=document.getElementById(boxId);if(!box)return;box.innerHTML='';
+if(!data.length){box.innerHTML='<p style="text-align:center;color:#888">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p>';return;}
+data.forEach((c,idx)=>{
+let d=document.createElement('div');d.className='commentItem';
+d.innerHTML=`<b>${c.name}:</b> ${c.text}<br><small style="color:#888">${c.date||''}</small><br><button class="likeBtn" onclick="likeComment('${place}',${idx},this)">❤️ ${c.likes||0}</button>`;
+box.appendChild(d);
+});
+}catch(e){}
+}
+async function likeComment(place,index,btn){
+let num=parseInt(btn.textContent.replace(/\D/g,''))||0;
+btn.textContent='❤️ '+(num+1);
+btn.style.background='#ffe4e6';
+try{await fetch('/api/comments/like',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({place,index})});}catch(e){}
+}
+async function addHomeComment(){
+let n=document.getElementById('hcName').value||'طالب';
+let t=document.getElementById('hcText').value.trim();
+if(!t){alert('اكتب كومنتك الاول في الخانة الكبيرة');return;}
+let moveBox=document.getElementById('movingComments');
+let card=document.createElement('div');
+card.className='moveCard';
+card.innerHTML=`<b>${n}:</b><br>${t}<br><small style="color:#888">دلوقتي</small><br><button class="likeBtn" onclick="likeThis(this)">❤️ 0</button>`;
+moveBox.innerHTML='';
+moveBox.appendChild(card);
+moveBox.appendChild(card.cloneNode(true));
+let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+saved.unshift({name:n,text:t,likes:0,date:'دلوقتي'});
+localStorage.setItem('zakerHomeComments',JSON.stringify(saved));
+try{await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,text:t,place:'home'})});}catch(e){}
+document.getElementById('hcText').value='';
+setTimeout(()=>loadComments('home','movingComments'),500);
+}
+async function addComment(){
+let n=document.getElementById('cName').value||'طالب';
+let t=document.getElementById('cText').value.trim();
+if(!t){alert('اكتب كومنتك الاول');return;}
+let lesson=document.getElementById('lessonName').textContent;
+let box=document.getElementById('comments');
+let d=document.createElement('div');d.className='commentItem';
+d.innerHTML=`<b>${n}:</b> ${t}<br><small style="color:#888">دلوقتي</small><br><button class="likeBtn" onclick="likeThis(this)">❤️ 0</button>`;
+box.prepend(d);
+try{await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,text:t,place:lesson})});}catch(e){}
+document.getElementById('cText').value='';
+}
+function likeThis(btn){let num=parseInt(btn.textContent.replace(/\D/g,''))||0;btn.textContent='❤️ '+(num+1);btn.style.background='#ffe4e6';}
+function loadLessonComments(){let lesson=document.getElementById('lessonName').textContent;loadComments(lesson,'comments');}
+function copySiteLink(){
+  navigator.clipboard.writeText(window.location.href);
+  let m=document.getElementById('copyMsg'); if(m)m.textContent='✅ اتنسخ اللينك! ابعته لصحابك على واتساب';
+}
+function inviteFriends(){
+  let link=window.location.href;
+  let text="جرب موقع ذاكر! شرح سهل ومجاني 😂🔥 "+link;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  let invites=parseInt(localStorage.getItem('zakerInvites')||0)+1;
+  localStorage.setItem('zakerInvites',invites);
+  let msg=document.getElementById('inviteMsg');
+  if(msg) msg.textContent="✅ بعت لصاحبك! انت دعيت "+invites+" من صحابك";
+}
+let dailyQuestions=[
+  {q:"ما هي عاصمة مصر؟",opts:["القاهرة","الاسكندرية","الجيزة"],a:0},
+  {q:"5 + 5 = كام؟",opts:["9","10","11"],a:1},
+  {q:"من هو مؤسس الدولة الأموية؟",opts:["معاوية بن أبي سفيان","عمر بن الخطاب","علي بن أبي طالب"],a:0},
+  {q:"H2O ده رمز ايه؟",opts:["ملح","ماء","أكسجين"],a:1}
+];
+function loadDaily(){
+  let day = new Date().getDate();
+  let today = dailyQuestions[day % dailyQuestions.length];
+  let qEl=document.getElementById('dailyQ');
+  let oEl=document.getElementById('dailyOpts');
+  if(!qEl||!oEl) return;
+  qEl.textContent=today.q;
+  oEl.innerHTML='';
+  today.opts.forEach((opt,i)=>{
+    let b=document.createElement('button');
+    b.className='btn';
+    b.textContent=opt;
+    b.onclick=()=>checkDaily(i,today.a);
+    oEl.appendChild(b);
+  });
+  updatePointsUI();
+}
+function checkDaily(choice,correct){
+  let res=document.getElementById('dailyResult');
+  let points=parseInt(localStorage.getItem('zakerPoints')||0);
+  let streak=parseInt(localStorage.getItem('zakerStreak')||0);
+  let last=localStorage.getItem('zakerLastDay');
+  let todayStr=new Date().toDateString();
+  if(last===todayStr){ res.textContent="✅ انت حليت النهارده خلاص! تعال بكره"; res.style.color="orange"; return; }
+  if(choice===correct){
+    points+=10; streak+=1;
+    localStorage.setItem('zakerPoints',points);
+    localStorage.setItem('zakerStreak',streak);
+    localStorage.setItem('zakerLastDay',todayStr);
+    res.textContent="🎉 صح! خدت 10 نقط - سلسلتك "+streak+" يوم 🔥";
+    res.style.color="green";
+  } else {
+    res.textContent="❌ غلط! حاول بكره تاني";
+    res.style.color="red";
+  }
+  updatePointsUI();
+}
+function updatePointsUI(){
+  let p=document.getElementById('myPoints'); if(p)p.textContent=localStorage.getItem('zakerPoints')||0;
+  let s=document.getElementById('myStreak'); if(s)s.textContent=localStorage.getItem('zakerStreak')||0;
+}
+function saveExamDate(){
+  let v=document.getElementById('examDate').value;
+  if(v){ localStorage.setItem('zakerExamDate',v); updateCountdown(); }
+}
+function updateCountdown(){
+  let saved = localStorage.getItem('zakerExamDate') || "2027-01-14";
+  let exam = new Date(saved+"T08:00:00");
+  let diff = exam - new Date();
+  let dEl=document.getElementById('cdDays'),hEl=document.getElementById('cdHours'),mEl=document.getElementById('cdMins'),sEl=document.getElementById('cdSecs');
+  if(!dEl) return;
+  if(diff<=0){ dEl.textContent=0;hEl.textContent=0;mEl.textContent=0;sEl.textContent=0; return; }
+  dEl.textContent = Math.floor(diff/(1000*60*60*24));
+  hEl.textContent = Math.floor((diff/(1000*60*60))%24);
+  mEl.textContent = Math.floor((diff/(1000*60))%60);
+  sEl.textContent = Math.floor((diff/1000)%60);
+  let inp=document.getElementById('examDate'); if(inp && !inp.value) inp.value=saved;
+}
+setInterval(updateCountdown,1000);
+window.onload=()=>{
+makeStars('homeStars','homeRateMsg');
+makeStars('stars','rateMsg');
+loadRating();
+loadComments('home','movingComments');
+loadDaily();
+updateCountdown();
+setInterval(()=>loadComments('home','movingComments'),5000);
+};
+</script>
+</body>
+</html>
